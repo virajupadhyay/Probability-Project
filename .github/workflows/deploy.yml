@@ -1,0 +1,28 @@
+name: Cloudflare Workers Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  cloudflare-workers:
+    name: Production (Cloudflare Workers)
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://reliability-and-failure-predictor.reliability-predictor.workers.dev
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify live Cloudflare Workers endpoint
+        run: |
+          curl -fsSL -A "Mozilla/5.0" -o /dev/null -w "GET / -> HTTP %{http_code}\n" https://reliability-and-failure-predictor.reliability-predictor.workers.dev/
+          curl -fsSL -A "Mozilla/5.0" -o /dev/null -w "GET /data.json -> HTTP %{http_code}\n" https://reliability-and-failure-predictor.reliability-predictor.workers.dev/data.json
+          curl -fsSL -A "Mozilla/5.0" -o /dev/null -w "GET /figures/logo_banner.webp -> HTTP %{http_code}\n" https://reliability-and-failure-predictor.reliability-predictor.workers.dev/figures/logo_banner.webp
