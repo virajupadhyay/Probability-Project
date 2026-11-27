@@ -1,0 +1,11 @@
+# Raw Backblaze archives & large generated datasets (>100 MB)
+data/raw/*.zip
+data/processed/*.db
+data/processed/ml_smart_30d.csv
+data/processed/drive_lifecycles.csv
+
+# Python / OS / Cloudflare local artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+.wrangler/
