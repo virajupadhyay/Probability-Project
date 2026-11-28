@@ -1,5 +1,7 @@
 # Reliability and Failure Predictor
 
+**Live Dashboard:** https://reliability-and-failure-predictor.reliability-predictor.workers.dev/
+
 End-to-end reliability engineering, survival analysis, and predictive maintenance pipeline built on public **Backblaze Drive Stats** daily snapshots (**H1 2023**: `2023_Q1.zip` + `2023_Q2.zip`, covering `2023-01-01` through `2023-06-30` across 181 daily CSV files, **43,290,148** snapshot rows, **249,120** unique drives, **80** drive models, and **2,318** failure events).
 
 ## Project Structure
